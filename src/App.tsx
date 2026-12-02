@@ -18,8 +18,11 @@ export function App() {
   const [route, setRoute] = useState(parseHash);
 
   useEffect(() => {
-    void hydrate();
-  }, [hydrate]);
+    void hydrate().then(() => {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'fa' || q === 'en') setLang(q);
+    });
+  }, [hydrate, setLang]);
 
   useEffect(() => {
     document.documentElement.lang = lang;

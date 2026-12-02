@@ -81,16 +81,16 @@ export function InvoicesPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 }}>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-          <input className="input" style={{ maxWidth: 220 }} placeholder={t(lang, 'searchPlaceholder')} value={search} onChange={(e) => setSearch(e.target.value)} />
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', flex: 1 }}>
+          <input className="input" style={{ maxWidth: 210 }} placeholder={t(lang, 'searchPlaceholder')} value={search} onChange={(e) => setSearch(e.target.value)} />
           {(['all', 'paid', 'unpaid', 'quotation'] as const).map((f) => (
-            <button key={f} className={`btn sm ${filter === f ? 'gold' : ''}`} onClick={() => setFilter(f)}>
+            <button key={f} className={`btn sm ${filter === f ? 'gold' : ''}`} style={{ whiteSpace: 'nowrap' }} onClick={() => setFilter(f)}>
               {f === 'all' ? t(lang, 'all') : f === 'paid' ? t(lang, 'paid') : f === 'unpaid' ? t(lang, 'unpaidSt') : t(lang, 'quotation')}
             </button>
           ))}
         </div>
-        <button className="btn primary" onClick={() => setShowBuilder(!showBuilder)}><Plus size={16} /> {t(lang, 'newInvoice')}</button>
+        <button className="btn primary" style={{ whiteSpace: 'nowrap', flexShrink: 0 }} onClick={() => setShowBuilder(!showBuilder)}><Plus size={16} /> {t(lang, 'newInvoice')}</button>
       </div>
 
       {showBuilder && (
