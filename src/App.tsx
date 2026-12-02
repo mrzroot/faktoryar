@@ -65,7 +65,7 @@ export function App() {
               {t(lang, currency)}
             </button>
             <button className="btn sm" type="button" lang={lang === 'fa' ? 'en' : 'fa'}
-              aria-label={lang === 'fa' ? 'English' : 'فارسی'} onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}>{lang === 'fa' ? 'EN' : 'فا'}</button>
+              aria-label={lang === 'fa' ? 'English' : 'فارسی'} onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}>{lang === 'fa' ? 'English' : 'فارسی'}</button>
             <select className="btn sm" aria-label={lang === 'fa' ? 'پوسته' : 'Theme'} value={theme}
               onChange={event => setTheme(event.target.value as ThemeMode)}>
               <option value="auto">{lang === 'fa' ? 'پوسته سیستم' : 'System theme'}</option>
