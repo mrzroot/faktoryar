@@ -63,10 +63,10 @@ export function SettingsPage() {
       <form className="card" onSubmit={saveProfile} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <strong>{t(lang, 'shopSettings')}</strong>
         <div className="grid-2">
-          <div className="field"><label>{lang === 'fa' ? 'نام فروشگاه / شخص' : 'Business Name'}</label><input className="input" value={name} onChange={(e) => setName(e.target.value)} /></div>
-          <div className="field"><label>{lang === 'fa' ? 'تلفن' : 'Phone'}</label><input className="input" value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
-          <div className="field"><label>{lang === 'fa' ? 'آدرس' : 'Address'}</label><input className="input" value={address} onChange={(e) => setAddress(e.target.value)} /></div>
-          <div className="field"><label>{lang === 'fa' ? 'کد اقتصادی / ملی' : 'Economic / Tax Code'}</label><input className="input" value={economicCode} onChange={(e) => setEconomicCode(e.target.value)} /></div>
+          <div className="field"><label htmlFor="business-name">{lang === 'fa' ? 'نام فروشگاه / شخص' : 'Business Name'}</label><input id="business-name" className="input" value={name} onChange={(e) => setName(e.target.value)} /></div>
+          <div className="field"><label htmlFor="business-phone">{lang === 'fa' ? 'تلفن' : 'Phone'}</label><input id="business-phone" className="input" value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
+          <div className="field"><label htmlFor="business-address">{lang === 'fa' ? 'آدرس' : 'Address'}</label><input id="business-address" className="input" value={address} onChange={(e) => setAddress(e.target.value)} /></div>
+          <div className="field"><label htmlFor="business-economicCode">{lang === 'fa' ? 'کد اقتصادی / ملی' : 'Economic / Tax Code'}</label><input id="business-economicCode" className="input" value={economicCode} onChange={(e) => setEconomicCode(e.target.value)} /></div>
         </div>
         <div><button type="submit" className="btn primary">{t(lang, 'save')}</button></div>
       </form>
@@ -88,8 +88,8 @@ export function SettingsPage() {
           </select>
         </div>
         <div className="field">
-          <label>{lang === 'fa' ? 'واحد پول نمایش' : 'Display Currency'}</label>
-          <select className="select" value={currency} onChange={(e) => setCurrency(e.target.value as CurrencyUnit)}>
+          <label htmlFor="settings-currency">{lang === 'fa' ? 'واحد پول نمایش' : 'Display Currency'}</label>
+          <select id="settings-currency" className="select" value={currency} onChange={(e) => setCurrency(e.target.value as CurrencyUnit)}>
             <option value="toman">{t(lang, 'toman')}</option>
             <option value="rial">{t(lang, 'rial')}</option>
           </select>
