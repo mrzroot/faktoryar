@@ -1,10 +1,32 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="auto">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>فاکتوریار · FaktorYar — مدیریت آفلاین کسب‌وکار و فاکتور</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23172030'/%3E%3Cpath d='M8 8h16v16l-3-2-3 2-2-2-2 2-3-2-3 2V8z' fill='%23c27803'/%3E%3Cpath d='M11 13h10M11 17h6' stroke='%23fffdf9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <meta name="description" content="Manage inventory, printable invoices and business expenses in your browser." />
+    <link rel="canonical" href="https://mrzroot.github.io/faktoryar/" />
+    <link rel="alternate" hreflang="fa" href="https://mrzroot.github.io/faktoryar/?lang=fa" />
+    <link rel="alternate" hreflang="en" href="https://mrzroot.github.io/faktoryar/?lang=en" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FaktorYar — Persian business ledger" />
+    <meta property="og:description" content="Manage inventory, printable invoices and business expenses in your browser." />
+    <meta property="og:url" content="https://mrzroot.github.io/faktoryar/" />
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var theme = localStorage.getItem('mrz-theme');
+          if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+          var requested = new URLSearchParams(location.search).get('lang');
+          var lang = requested === 'fa' || requested === 'en' ? requested : localStorage.getItem('mrz-lang');
+          if (lang !== 'fa' && lang !== 'en') lang = navigator.language.toLowerCase().startsWith('fa') ? 'fa' : 'en';
+          root.lang = lang;
+          root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        } catch {}
+      }());
+    </script>
   </head>
   <body>
     <div id="root"></div>

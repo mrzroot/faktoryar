@@ -1,17 +1,17 @@
 import { DataProtection } from './components/DataProtection';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { t } from './lib/i18n';
+import type { ThemeMode } from './types';
 import { AppShell } from './pages/AppShell';
 import { LandingPage } from './pages/LandingPage';
 import { useAppStore } from './store/useAppStore';
 
+const appTabs = ['dashboard', 'products', 'customers', 'invoices', 'expenses', 'reports', 'settings'];
+
 function parseHash(): { mode: 'landing' | 'app'; tab: string } {
-  const h = window.location.hash.replace(/^#/, '');
-  if (h.startsWith('/app')) {
-    const seg = h.split('/')[2] || 'dashboard';
-    return { mode: 'app', tab: seg };
-  }
-  return { mode: 'landing', tab: 'dashboard' };
+  const [, mode, requestedTab] = window.location.hash.slice(1).split('/');
+  const tab = appTabs.includes(requestedTab) ? requestedTab : 'dashboard';
+  return { mode: mode === 'app' ? 'app' : 'landing', tab };
 }
 
 export function App() {
@@ -19,21 +19,15 @@ export function App() {
   const [route, setRoute] = useState(parseHash);
 
   useEffect(() => {
-    void hydrate().then(() => {
-      const q = new URLSearchParams(window.location.search).get('lang');
-      if (q === 'fa' || q === 'en') setLang(q);
-    });
-  }, [hydrate, setLang]);
+    void hydrate();
+  }, [hydrate]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!hydrated) return;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
-  }, [lang]);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
+    document.documentElement.dataset.theme = theme;
+  }, [hydrated, lang, theme]);
   useEffect(() => {
     const onHash = () => setRoute(parseHash());
     window.addEventListener('hashchange', onHash);
@@ -70,15 +64,14 @@ export function App() {
             <button className="btn sm" onClick={() => setCurrency(currency === 'toman' ? 'rial' : 'toman')}>
               {t(lang, currency)}
             </button>
-            <button className="btn sm" onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}>
-              {lang === 'fa' ? 'EN' : 'فا'}
-            </button>
-            <button
-              className="btn sm"
-              onClick={() => setTheme(theme === 'auto' ? 'light' : theme === 'light' ? 'dark' : 'auto')}
-            >
-              {theme}
-            </button>
+            <button className="btn sm" type="button" lang={lang === 'fa' ? 'en' : 'fa'}
+              aria-label={lang === 'fa' ? 'English' : 'فارسی'} onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}>{lang === 'fa' ? 'English' : 'فارسی'}</button>
+            <select className="btn sm" aria-label={lang === 'fa' ? 'پوسته' : 'Theme'} value={theme}
+              onChange={event => setTheme(event.target.value as ThemeMode)}>
+              <option value="auto">{lang === 'fa' ? 'پوسته سیستم' : 'System theme'}</option>
+              <option value="light">{lang === 'fa' ? 'روشن' : 'Light'}</option>
+              <option value="dark">{lang === 'fa' ? 'تیره' : 'Dark'}</option>
+            </select>
             {route.mode === 'landing' ? (
               <button className="btn sm primary" onClick={() => goHash('/app/dashboard')}>{t(lang, 'openApp')}</button>
             ) : (

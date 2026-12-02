@@ -16,6 +16,8 @@
   --muted: #5e6673;
   --gold: #c27803;
   --terra: #b84a27;
+  --primary-ink: #fff;
+  --gold-ink: #140d05;
   --emerald: #157f4b;
   --red: #b91c1c;
   --sans: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
@@ -32,6 +34,7 @@
     --muted: #98a4b8;
     --gold: #eab308;
     --terra: #f97316;
+    --primary-ink: #140d05;
     --emerald: #34d399;
     --red: #f87171;
   }
@@ -46,6 +49,7 @@
   --muted: #98a4b8;
   --gold: #eab308;
   --terra: #f97316;
+  --primary-ink: #140d05;
   --emerald: #34d399;
   --red: #f87171;
 }
@@ -135,13 +139,13 @@ button, input, select, textarea {
 .btn.primary {
   background: var(--terra);
   border-color: var(--terra);
-  color: #fff;
+  color: var(--primary-ink);
 }
 
 .btn.gold {
   background: var(--gold);
   border-color: var(--gold);
-  color: #fff;
+  color: var(--gold-ink);
 }
 
 .btn.danger {
@@ -431,3 +435,9 @@ tr:last-child td {
 .data-protection h2 { margin: 0 0 .45rem; }
 .data-protection p { margin: 0 0 1.1rem; color: var(--muted); line-height: 1.65; }
 .data-protection-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] { color-scheme: dark; } }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }

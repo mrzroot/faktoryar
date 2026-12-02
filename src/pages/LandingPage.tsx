@@ -1,10 +1,31 @@
-import { useDataProtection } from '../components/DataProtection';
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Calculator, Database, Printer, ShieldCheck } from 'lucide-react';
-import { HeroLedger3D } from '../components/HeroLedger3D';
+import { ArrowDown, ArrowLeft, ArrowRight, FileText, Package, Receipt, TrendingUp } from 'lucide-react';
+import { useDataProtection } from '../components/DataProtection';
 import { calculateInvoiceTotals } from '../lib/calculations';
 import { formatCurrency } from '../lib/jalali';
 import { useAppStore } from '../store/useAppStore';
+import './landing.css';
+
+const scenarios = {
+  shop: {
+    name: { fa: 'فروشگاه', en: 'Shop' },
+    item: { fa: 'دفتر طراحی', en: 'Sketchbook' },
+    quantity: 5, price: 420000, discount: 100000, vat: 10,
+  },
+  studio: {
+    name: { fa: 'استودیو', en: 'Studio' },
+    item: { fa: 'طراحی هویت بصری', en: 'Visual identity design' },
+    quantity: 1, price: 4800000, discount: 300000, vat: 0,
+  },
+  workshop: {
+    name: { fa: 'کارگاه', en: 'Workshop' },
+    item: { fa: 'جعبه چوبی', en: 'Wooden case' },
+    quantity: 12, price: 280000, discount: 240000, vat: 10,
+  },
+};
+
+type Scenario = keyof typeof scenarios;
+const scenarioKeys: Scenario[] = ['shop', 'studio', 'workshop'];
 
 interface Props {
   onOpenApp: (route?: string) => void;
@@ -13,156 +34,105 @@ interface Props {
 export function LandingPage({ onOpenApp }: Props) {
   const protect = useDataProtection();
   const { lang, currency, loadDemoData, isDemoData } = useAppStore();
-  const [qty, setQty] = useState(5);
-  const [priceToman, setPriceToman] = useState(420000);
-  const [discountToman, setDiscountToman] = useState(100000);
-  const [vatPct, setVatPct] = useState(10);
-
-  const totals = calculateInvoiceTotals(
-    [{ quantity: qty, unitPriceRial: priceToman * 10 }],
-    discountToman * 10,
-    vatPct,
-  );
-
-  const Arrow = lang === 'fa' ? ArrowLeft : ArrowRight;
+  const [scenario, setScenario] = useState<Scenario>('shop');
+  const [values, setValues] = useState({ quantity: 5, price: 420000, discount: 100000, vat: 10 });
+  const fa = lang === 'fa';
+  const Arrow = fa ? ArrowLeft : ArrowRight;
+  const { quantity, price, discount, vat } = values;
+  const totals = calculateInvoiceTotals([{ quantity, unitPriceRial: price * 10 }], discount * 10, vat);
+  const money = (amount: number) => formatCurrency(amount, currency, lang);
+  const inputs = [
+    { key: 'quantity', name: fa ? 'تعداد' : 'Quantity', min: 1, max: 10000 },
+    { key: 'price', name: fa ? 'قیمت واحد (تومان)' : 'Unit price (toman)', min: 0, max: 10000000000 },
+    { key: 'discount', name: fa ? 'تخفیف (تومان)' : 'Discount (toman)', min: 0, max: 10000000000 },
+    { key: 'vat', name: fa ? 'مالیات ارزش افزوده (%)' : 'VAT (%)', min: 0, max: 100 },
+  ] as const;
 
   return (
-    <main className="fy-wrap" style={{ paddingBottom: 60 }}>
-      {/* Hero */}
-      <section
-        style={{
-          padding: '44px 0 36px',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-          gap: 32,
-          alignItems: 'center',
-        }}
-      >
-        <div>
-          <span className="badge warn" style={{ marginBottom: 14 }}>
-            {lang === 'fa' ? 'آفلاین · تقویم شمسی · ریال و تومان' : 'Offline-First · Jalali Calendar · Rial & Toman'}
-          </span>
-          <h1 style={{ fontSize: 'clamp(28px, 4.2vw, 44px)', lineHeight: 1.2, margin: '0 0 14px', fontWeight: 900 }}>
-            {lang === 'fa'
-              ? 'حساب‌وکتاب کسب‌وکار و صدور فاکتور چاپی بدون اینترنت و اشتراک ماهانه'
-              : 'Persian-first business, inventory & printable invoice ledger — completely offline'}
-          </h1>
-          <p style={{ color: 'var(--muted)', fontSize: 16, margin: '0 0 22px', maxWidth: '54ch' }}>
-            {lang === 'fa'
-              ? 'فاکتوریار برای فریلنسرها، مغازه‌ها و کارگاه‌های ایرانی ساخته شده است: انبارداری، مشتریان، پیش‌فاکتور و فاکتور رسمی چاپی، ثبت هزینه و گزارش سود و زیان — با ذخیره امن در IndexedDB مرورگر شما.'
-              : 'Built for freelancers, shops, and small workshops: manage inventory, customers, quotations, printable invoices, expenses, and P&L statements directly inside IndexedDB.'}
-          </p>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button className="btn primary" onClick={() => onOpenApp('/app/dashboard')}>
-              <span>{lang === 'fa' ? 'ورود به اپلیکیشن' : 'Launch App'}</span>
-              <Arrow size={16} />
+    <main className="fy-ledger fy-wrap">
+      <section className="fy-ledger-hero" aria-labelledby="ledger-title">
+        <div className="fy-ledger-copy">
+          <p className="fy-ledger-kicker">{fa ? 'دفتر دیجیتال کسب‌وکار' : 'The small business ledger'}</p>
+          <h1 id="ledger-title">{fa ? 'از فروش تا فاکتور، حساب کار دست شماست.' : 'From sale to receipt, keep the books in your hands.'}</h1>
+          <p className="fy-ledger-deck">{fa
+            ? 'کالاها، مشتری‌ها و هزینه‌های کسب‌وکارتان را در مرورگر ثبت کنید. فاکتور با تاریخ شمسی صادر کنید و موجودی و سود و زیان را کنار هم ببینید.'
+            : 'Manage products, customers and expenses in your browser. Issue printable Jalali-dated invoices and see how every sale affects your stock and books.'}</p>
+          <div className="fy-ledger-links">
+            <button className="btn primary" type="button" onClick={() => onOpenApp('/app/dashboard')}>
+              {fa ? 'باز کردن دفتر' : 'Open the ledger'} <Arrow size={18} aria-hidden="true" />
             </button>
-            <button
-              className="btn gold"
-              onClick={() => {
-                if (isDemoData) return onOpenApp('/app/invoices');
-                protect('demo', () => {
-                  loadDemoData();
-                  onOpenApp('/app/invoices');
-                });
-              }}
-            >
-              {lang === 'fa' ? 'باز کردن با داده نمونه' : 'Try With Demo Data'}
-            </button>
-            <a className="btn" href="https://github.com/mrzroot/faktoryar" target="_blank" rel="noreferrer">
-              GitHub ↗
-            </a>
+            <a href="#invoice-preview">{fa ? 'کار با فاکتور نمونه' : 'Explore the sample receipt'} <ArrowDown size={15} aria-hidden="true" /></a>
           </div>
+          <p className="fy-ledger-note">{fa ? 'بدون حساب کاربری، با ذخیره محلی و پشتیبان JSON.' : 'No account required. Local storage with JSON backups.'}</p>
         </div>
 
-        <HeroLedger3D />
-      </section>
-
-      {/* Live Interactive Mini-Invoice Calculator */}
-      <section className="card" style={{ marginTop: 12, marginBottom: 34 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, fontSize: 16 }}>
-            <Calculator size={18} color="var(--gold)" />
-            <span>{lang === 'fa' ? 'محاسبه‌گر زنده فاکتور (همان موتور محاسباتی برنامه)' : 'Live Invoice Engine Preview'}</span>
+        <div className="fy-ledger-bench" id="invoice-preview">
+          <div className="fy-bench-heading">
+            <h2>{fa ? 'میز فاکتور' : 'Invoice desk'}</h2>
+            <p>{fa ? 'نمونه تعاملی با موتور اصلی فاکتور' : 'Interactive sample using the real invoice engine'}</p>
           </div>
-          <span className="badge ok">{lang === 'fa' ? 'محاسبه دقیق ریال/تومان + مالیات' : 'Exact Rial/Toman + VAT'}</span>
-        </div>
-
-        <div className="grid-4">
-          <div className="field">
-            <label>{lang === 'fa' ? 'تعداد' : 'Quantity'}</label>
-            <input className="input" type="number" min={1} value={qty} onChange={(e) => setQty(Math.max(1, Number(e.target.value)))} />
+          <div className="fy-ledger-presets" role="group" aria-label={fa ? 'نمونه‌های فاکتور' : 'Invoice samples'}>
+            {scenarioKeys.map(key => (
+              <button key={key} type="button" aria-pressed={key === scenario} onClick={() => {
+                const { quantity, price, discount, vat } = scenarios[key];
+                setScenario(key);
+                setValues({ quantity, price, discount, vat });
+              }}>
+                {scenarios[key].name[lang]}
+              </button>
+            ))}
           </div>
-          <div className="field">
-            <label>{lang === 'fa' ? 'فی واحد (تومان)' : 'Unit Price (Toman)'}</label>
-            <input className="input" type="number" min={0} value={priceToman} onChange={(e) => setPriceToman(Math.max(0, Number(e.target.value)))} />
+          <div className="fy-ledger-workspace">
+            <form className="fy-ledger-inputs" onSubmit={event => event.preventDefault()}>
+              {inputs.map(({ key, name, min, max }) => (
+                <label key={key}>{name}
+                  <input
+                    className="input" type="number" dir="ltr" min={min} max={max} step={key === 'vat' ? 'any' : 1}
+                    value={values[key]} onChange={event => {
+                      const number = event.currentTarget.valueAsNumber;
+                      setValues({ ...values, [key]: Math.min(max, Math.max(min, Number.isFinite(number) ? number : min)) });
+                    }}
+                  />
+                </label>
+              ))}
+            </form>
+            <section className="fy-ledger-receipt" aria-labelledby="receipt-title">
+              <div className="fy-receipt-heading">
+                <Receipt size={23} aria-hidden="true" />
+                <h3 id="receipt-title">{fa ? 'پیش‌نمایش رسید' : 'Receipt preview'}</h3>
+              </div>
+              <p className="fy-receipt-item" key={scenario}>{scenarios[scenario].item[lang]}</p>
+              <dl className="fy-receipt-lines">
+                <div><dt>{fa ? 'جمع کالا' : 'Subtotal'}</dt><dd>{money(totals.subtotalRial)}</dd></div>
+                <div><dt>{fa ? 'تخفیف اعمال‌شده' : 'Applied discount'}</dt><dd>{money(totals.discountRial)}</dd></div>
+                <div><dt>{fa ? 'مالیات' : 'VAT'}</dt><dd>{money(totals.vatRial)}</dd></div>
+              </dl>
+              <output className="fy-receipt-total" aria-live="polite">
+                <span>{fa ? 'قابل پرداخت' : 'Total payable'}</span>
+                <strong>{money(totals.totalRial)}</strong>
+              </output>
+            </section>
           </div>
-          <div className="field">
-            <label>{lang === 'fa' ? 'تخفیف (تومان)' : 'Discount (Toman)'}</label>
-            <input className="input" type="number" min={0} value={discountToman} onChange={(e) => setDiscountToman(Math.max(0, Number(e.target.value)))} />
-          </div>
-          <div className="field">
-            <label>{lang === 'fa' ? 'مالیات ارزش‌افزوده (%)' : 'VAT (%)'}</label>
-            <input className="input" type="number" min={0} max={100} value={vatPct} onChange={(e) => setVatPct(Math.min(100, Math.max(0, Number(e.target.value))))} />
-          </div>
-        </div>
-
-        <div
-          style={{
-            marginTop: 14,
-            paddingTop: 14,
-            borderTop: '1px dashed var(--line)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            gap: 14,
-            fontSize: 14,
-          }}
-        >
-          <span>{lang === 'fa' ? 'جمع کل:' : 'Subtotal:'} <strong>{formatCurrency(totals.subtotalRial, currency, lang)}</strong></span>
-          <span>{lang === 'fa' ? 'مالیات:' : 'VAT:'} <strong>{formatCurrency(totals.vatRial, currency, lang)}</strong></span>
-          <span style={{ color: 'var(--emerald)', fontWeight: 900, fontSize: 16 }}>
-            {lang === 'fa' ? 'قابل پرداخت:' : 'Total Payable:'} {formatCurrency(totals.totalRial, currency, lang)}
-          </span>
         </div>
       </section>
 
-      {/* Architecture & Capabilities */}
-      <section className="grid-3">
-        <article className="card">
-          <Database size={22} color="var(--gold)" />
-          <h3 style={{ margin: '10px 0 6px' }}>{lang === 'fa' ? 'ذخیره محلی IndexedDB + بکاپ' : 'Local IndexedDB + JSON Backup'}</h3>
-          <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
-            {lang === 'fa'
-              ? 'اطلاعات روی دستگاه شما می‌ماند، بدون نیاز به اینترنت کار می‌کند و هر لحظه فایل پشتیبان JSON می‌گیرید.'
-              : 'All business records stay on your device, work completely offline, and export/restore cleanly as validated JSON.'}
-          </p>
-        </article>
-        <article className="card">
-          <Printer size={22} color="var(--terra)" />
-          <h3 style={{ margin: '10px 0 6px' }}>{lang === 'fa' ? 'فاکتور چاپی رسمی + کسر خودکار انبار' : 'Printable Persian Invoices + Auto Stock'}</h3>
-          <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
-            {lang === 'fa'
-              ? 'صدور پیش‌فاکتور و فاکتور با مشخصات فروشگاه، تاریخ شمسی و کسر خودکار موجودی کالا به محض صدور.'
-              : 'Issue quotations or invoices with Jalali dates, print-ready layout, and automatic inventory deduction.'}
-          </p>
-        </article>
-        <article className="card">
-          <ShieldCheck size={22} color="var(--emerald)" />
-          <h3 style={{ margin: '10px 0 6px' }}>{lang === 'fa' ? 'سود و زیان و هشدار کمبود کالا' : 'Real P&L Reports & Low-Stock Alerts'}</h3>
-          <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
-            {lang === 'fa'
-              ? 'محاسبه واقعی درآمد وصول‌شده، مطالبات باز، هزینه‌ها، سود خالص ماهانه و خروجی CSV.'
-              : 'Track collected revenue, unpaid receivables, categorized expenses, monthly charts, and CSV exports.'}
-          </p>
-        </article>
+      <section className="fy-ledger-workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">{fa ? 'مسیر یک فروش در فاکتوریار' : 'Follow a sale through FaktorYar'}</h2>
+        <div className="fy-ledger-steps">
+          <article><Package size={27} aria-hidden="true" /><h3>{fa ? 'کالا را ثبت کنید' : 'Build your inventory'}</h3><p>{fa ? 'قیمت خرید و فروش، شناسه و حد هشدار موجودی را تنظیم کنید.' : 'Track SKU, stock, purchase price and selling price. Set low-stock thresholds.'}</p></article>
+          <article><FileText size={27} aria-hidden="true" /><h3>{fa ? 'فاکتور صادر کنید' : 'Issue an invoice'}</h3><p>{fa ? 'پیش‌فاکتور یا فاکتور چاپی بسازید. صدور فاکتور، موجودی را به‌روزرسانی می‌کند.' : 'Build a quotation or printable invoice. Issuing an invoice updates inventory.'}</p></article>
+          <article><TrendingUp size={27} aria-hidden="true" /><h3>{fa ? 'حساب‌ها را ببندید' : 'Review the books'}</h3><p>{fa ? 'درآمد وصول‌شده، مطالبات و هزینه‌ها را بررسی کنید و CSV بگیرید.' : 'Review collected revenue, open receivables and expenses. Export reports to CSV.'}</p></article>
+        </div>
+        <div className="fy-ledger-links">
+          <button className="btn primary" type="button" onClick={() => {
+            if (isDemoData) return onOpenApp('/app/invoices');
+            protect('demo', () => { loadDemoData(); onOpenApp('/app/invoices'); });
+          }}>
+            {fa ? 'اجرای برنامه با داده نمونه' : 'Run the app with sample data'}
+          </button>
+          <a href="https://github.com/mrzroot/faktoryar">{fa ? 'کد و مستندات در گیت‌هاب' : 'Source and documentation on GitHub'} <Arrow size={15} aria-hidden="true" /></a>
+        </div>
       </section>
-
-      <footer style={{ marginTop: 42, paddingTop: 18, borderTop: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, color: 'var(--muted)', fontSize: 13 }}>
-        <span>FaktorYar (فاکتوریار) · MIT License · Mohammadreza Zare (mrzroot)</span>
-        <a href="https://github.com/mrzroot/faktoryar" target="_blank" rel="noreferrer">github.com/mrzroot/faktoryar</a>
-      </footer>
     </main>
   );
 }
