@@ -73,18 +73,18 @@ export function SettingsPage() {
 
       <div className="card grid-3">
         <div className="field">
-          <label>{lang === 'fa' ? 'زبان' : 'Language'}</label>
-          <select className="select" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+          <label htmlFor="settings-language">{lang === 'fa' ? 'زبان' : 'Language'}</label>
+          <select id="settings-language" className="select" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
             <option value="fa">فارسی (RTL)</option>
             <option value="en">English (LTR)</option>
           </select>
         </div>
         <div className="field">
-          <label>{lang === 'fa' ? 'تم ظاهری' : 'Theme'}</label>
-          <select className="select" value={theme} onChange={(e) => setTheme(e.target.value as ThemeMode)}>
-            <option value="auto">Auto</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
+          <label htmlFor="settings-theme">{lang === 'fa' ? 'پوسته' : 'Theme'}</label>
+          <select id="settings-theme" className="select" value={theme} onChange={(e) => setTheme(e.target.value as ThemeMode)}>
+            <option value="auto">{lang === 'fa' ? 'پوسته سیستم' : 'System theme'}</option>
+            <option value="light">{lang === 'fa' ? 'روشن' : 'Light'}</option>
+            <option value="dark">{lang === 'fa' ? 'تیره' : 'Dark'}</option>
           </select>
         </div>
         <div className="field">

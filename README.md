@@ -1,5 +1,7 @@
 # FaktorYar (فاکتوریار)
 
+[Launch the business ledger](https://mrzroot.github.io/faktoryar/?lang=en)
+
 **A Persian-first, offline-first business, inventory, invoicing, and P&L management application.**  
 [نسخه فارسی README.fa.md](./README.fa.md)
 
@@ -10,12 +12,11 @@
 - **Quotations & Printable Formal Invoices** (`window.print()` with clean print stylesheet & business profile header).
 - **Customer & Expense Tracking** plus **Monthly P&L Reports** and UTF-8 CSV export.
 - **Offline-First Storage** in browser `IndexedDB` with validated JSON Backup & Restore.
-- **3D Interactive Intro Showcase** built with Three.js + live embedded invoice math engine.
+- **Interactive Invoice Desk** with editable presets, a live receipt and the real invoice math engine.
 
 ## Tech Stack
 - React 18 + TypeScript + Vite
 - Zustand state management + IndexedDB persistence
-- Three.js WebGL interactive hero
 - Vitest + jsdom unit & store test suite
 
 ## Local Setup & Verification

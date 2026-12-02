@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { readLanguage, readTheme, saveLanguage, saveTheme } from '../lib/preferences';
 import type {
   CurrencyUnit,
   Customer,
@@ -111,19 +112,17 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   hydrate: async () => {
     const saved = await loadPersistedState<PersistedPayload>();
-    if (saved) {
-      set({ ...saved, hydrated: true });
-    } else {
-      set({ hydrated: true });
-    }
+    set({ ...saved, lang: readLanguage(saved?.lang), theme: readTheme(saved?.theme), hydrated: true });
   },
 
   setLang: (lang) => {
+    saveLanguage(lang);
     set({ lang });
     persistSnapshot(get());
   },
 
   setTheme: (theme) => {
+    saveTheme(theme);
     set({ theme });
     persistSnapshot(get());
   },

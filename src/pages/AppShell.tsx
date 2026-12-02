@@ -31,13 +31,14 @@ export function AppShell({ tab, onNavigate }: Props) {
 
   return (
     <div className="app-layout">
-      <aside className="sidebar no-print">
+      <nav className="sidebar no-print" aria-label={lang === 'fa' ? 'بخش‌های برنامه' : 'App sections'}>
         {items.map((item) => {
           const Icon = item.icon;
           return (
             <button
               key={item.id}
               className={`nav-item ${tab === item.id ? 'active' : ''}`}
+              aria-current={tab === item.id ? 'page' : undefined}
               onClick={() => onNavigate(item.id)}
             >
               <Icon size={17} />
@@ -45,7 +46,7 @@ export function AppShell({ tab, onNavigate }: Props) {
             </button>
           );
         })}
-      </aside>
+      </nav>
 
       <main className="app-main">
         {isDemoData && (
