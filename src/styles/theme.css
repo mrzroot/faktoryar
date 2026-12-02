@@ -1,3 +1,12 @@
+/* Vazirmatn by Saber Rastikerdar, SIL Open Font License 1.1 (public/fonts/OFL-Vazirmatn.txt). */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --bg: #f9f6f0;
   --bg-soft: #f1ece2;
