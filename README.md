@@ -37,6 +37,7 @@ npm run dev
 ## Security & Limitations
 - All business records are stored locally in your browser (`IndexedDB`) and never leave your device unless you export a backup JSON/CSV.
 - Because `IndexedDB` is unencrypted browser storage tied to origin, avoid storing sensitive data on shared computers and regularly download JSON backups.
+- Restore accepts a validated FaktorYar version 1 backup and replaces the current data; it does not merge records. Clear, restore, deletion and demo replacement of existing data require confirmation and offer a download of the current backup.
 
 ## License
 MIT © Mohammadreza Zare (`mrzroot`)

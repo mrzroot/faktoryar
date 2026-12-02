@@ -410,3 +410,15 @@ tr:last-child td {
     padding: 0;
   }
 }
+
+.data-protection {
+  width: min(94vw, 35rem);
+  max-height: 85dvh;
+  overflow: auto;
+  color: var(--ink);
+  text-align: start;
+}
+.data-protection::backdrop { background: rgb(0 0 0 / 62%); }
+.data-protection h2 { margin: 0 0 .45rem; }
+.data-protection p { margin: 0 0 1.1rem; color: var(--muted); line-height: 1.65; }
+.data-protection-actions { display: flex; flex-wrap: wrap; gap: .55rem; }

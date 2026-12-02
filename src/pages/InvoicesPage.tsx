@@ -1,3 +1,4 @@
+import { useDataProtection } from '../components/DataProtection';
 import { useState } from 'react';
 import { Plus, Printer, Trash2 } from 'lucide-react';
 import { calculateInvoiceTotals, validateInvoice } from '../lib/calculations';
@@ -7,6 +8,7 @@ import { useAppStore } from '../store/useAppStore';
 import type { Invoice, InvoiceItem, InvoiceStatus } from '../types';
 
 export function InvoicesPage() {
+  const protect = useDataProtection();
   const { lang, currency, invoices, products, customers, shopProfile, addInvoice, updateInvoiceStatus, deleteInvoice } = useAppStore();
   const [filter, setFilter] = useState<'all' | InvoiceStatus>('all');
   const [search, setSearch] = useState('');
@@ -209,7 +211,7 @@ export function InvoicesPage() {
                   <td>
                     <div style={{ display: 'flex', gap: 6 }}>
                       <button className="btn sm" onClick={() => setPrintInv(inv)} title={t(lang, 'print')}><Printer size={13} /></button>
-                      <button className="btn sm danger" onClick={() => deleteInvoice(inv.id)}><Trash2 size={13} /></button>
+                      <button className="btn sm danger" aria-label={t(lang, 'delete')} onClick={() => protect('delete', () => deleteInvoice(inv.id))}><Trash2 size={13} /></button>
                     </div>
                   </td>
                 </tr>

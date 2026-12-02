@@ -1,14 +1,17 @@
-import { useState } from 'react';
+import { downloadBusinessBackup, useDataProtection } from '../components/DataProtection';
+import { parseBackupJson } from '../lib/storage';
+import { useEffect, useRef, useState } from 'react';
 import { Download, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { t } from '../lib/i18n';
 import { useAppStore } from '../store/useAppStore';
 import type { CurrencyUnit, Lang, ThemeMode } from '../types';
 
 export function SettingsPage() {
+  const protect = useDataProtection();
   const {
     lang, theme, currency, shopProfile,
     setLang, setTheme, setCurrency, updateShopProfile,
-    exportBackup, importBackup, loadDemoData, clearAllData,
+    importBackup, loadDemoData, clearAllData,
   } = useAppStore();
 
   const [name, setName] = useState(shopProfile.name);
@@ -17,6 +20,14 @@ export function SettingsPage() {
   const [economicCode, setEconomicCode] = useState(shopProfile.economicCode);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setName(shopProfile.name);
+    setPhone(shopProfile.phone);
+    setAddress(shopProfile.address);
+    setEconomicCode(shopProfile.economicCode);
+  }, [shopProfile]);
 
   const saveProfile = (ev: React.FormEvent) => {
     ev.preventDefault();
@@ -25,25 +36,19 @@ export function SettingsPage() {
     setErrorMsg(null);
   };
 
-  const handleDownload = () => {
-    const json = exportBackup();
-    const blob = new Blob([json], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `faktoryar-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   const handleUpload = async (ev: React.ChangeEvent<HTMLInputElement>) => {
     const file = ev.target.files?.[0];
     if (!file) return;
+    ev.currentTarget.value = '';
+    setStatusMsg(null);
+    setErrorMsg(null);
     try {
       const text = await file.text();
-      importBackup(text);
-      setStatusMsg(lang === 'fa' ? 'نسخه پشتیبان با موفقیت بازیابی شد.' : 'Backup restored successfully.');
-      setErrorMsg(null);
+      parseBackupJson(text);
+      protect('restore', () => {
+        importBackup(text);
+        setStatusMsg(lang === 'fa' ? 'نسخه پشتیبان با موفقیت بازیابی شد.' : 'Backup restored successfully.');
+      });
     } catch {
       setErrorMsg(lang === 'fa' ? 'فایل پشتیبان نامعتبر یا خراب است.' : 'Invalid or corrupted backup file.');
       setStatusMsg(null);
@@ -52,8 +57,8 @@ export function SettingsPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-      {statusMsg && <div className="badge ok" style={{ padding: '10px 14px', borderRadius: 8 }}>{statusMsg}</div>}
-      {errorMsg && <div className="error-box">{errorMsg}</div>}
+      {statusMsg && <div role="status" className="badge ok" style={{ padding: '10px 14px', borderRadius: 8 }}>{statusMsg}</div>}
+      {errorMsg && <div role="alert" className="error-box">{errorMsg}</div>}
 
       <form className="card" onSubmit={saveProfile} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <strong>{t(lang, 'shopSettings')}</strong>
@@ -92,18 +97,21 @@ export function SettingsPage() {
       </div>
 
       <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-        <button className="btn primary" onClick={handleDownload}><Download size={15} /> {t(lang, 'exportBackup')}</button>
-        <label className="btn" style={{ cursor: 'pointer' }}>
-          <Upload size={15} /> {t(lang, 'importBackup')}
-          <input type="file" accept="application/json" style={{ display: 'none' }} onChange={handleUpload} />
-        </label>
-        <button className="btn gold" onClick={loadDemoData}><RotateCcw size={15} /> {t(lang, 'loadDemo')}</button>
+        <button className="btn primary" onClick={downloadBusinessBackup}><Download size={15} /> {t(lang, 'exportBackup')}</button>
+        <button className="btn" type="button" onClick={() => fileInput.current?.click()}><Upload size={15} /> {t(lang, 'importBackup')}</button>
+        <input ref={fileInput} type="file" accept="application/json,.json" hidden onChange={handleUpload} />
+        <button className="btn gold" onClick={() => protect('demo', () => {
+          loadDemoData();
+          setStatusMsg(lang === 'fa' ? 'دادهٔ نمونه بارگذاری شد.' : 'Demo data loaded.');
+          setErrorMsg(null);
+        })}><RotateCcw size={15} /> {t(lang, 'loadDemo')}</button>
         <button
           className="btn danger"
-          onClick={() => {
+          onClick={() => protect('clear', () => {
             clearAllData();
             setStatusMsg(lang === 'fa' ? 'تمام داده‌ها پاک شدند.' : 'All records cleared.');
-          }}
+            setErrorMsg(null);
+          })}
         >
           <Trash2 size={15} /> {t(lang, 'clearData')}
         </button>

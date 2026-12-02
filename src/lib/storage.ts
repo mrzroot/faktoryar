@@ -72,6 +72,48 @@ export function exportBackupJson(backup: FaktoryarBackup): string {
   return JSON.stringify(backup, null, 2);
 }
 
+type Row = Record<string, unknown>;
+
+function row(value: unknown): value is Row {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function strings(value: Row, keys: readonly string[]): boolean {
+  return keys.every((key) => typeof value[key] === 'string');
+}
+
+function numbers(value: Row, keys: readonly string[]): boolean {
+  return keys.every((key) => typeof value[key] === 'number' && Number.isFinite(value[key]));
+}
+
+function collection(value: unknown, validate: (entry: Row) => boolean): boolean {
+  return Array.isArray(value) && value.every((entry) => row(entry) && validate(entry));
+}
+
+function validBackup(value: unknown): value is FaktoryarBackup {
+  if (!row(value) || value.app !== 'faktoryar' || value.version !== 1 ||
+      typeof value.exportedAt !== 'string' || !Number.isFinite(Date.parse(value.exportedAt)) ||
+      (value.currency !== 'toman' && value.currency !== 'rial') ||
+      !row(value.shopProfile) || !strings(value.shopProfile, ['name', 'phone', 'address', 'economicCode'])) {
+    return false;
+  }
+  return collection(value.products, (p) =>
+    strings(p, ['id', 'sku', 'name', 'category', 'unit', 'updatedAt']) &&
+    numbers(p, ['priceRial', 'costRial', 'stock', 'minStock'])) &&
+    collection(value.customers, (c) =>
+      strings(c, ['id', 'name', 'phone', 'email', 'address', 'notes', 'createdAt'])) &&
+    collection(value.invoices, (i) =>
+      strings(i, ['id', 'number', 'customerId', 'customerName', 'dateISO', 'dueDateISO', 'notes', 'createdAt']) &&
+      (i.kind === 'invoice' || i.kind === 'quotation') &&
+      (i.status === 'quotation' || i.status === 'unpaid' || i.status === 'paid') &&
+      numbers(i, ['discountRial', 'vatPercent']) &&
+      collection(i.items, (item) =>
+        strings(item, ['id', 'title']) && numbers(item, ['quantity', 'unitPriceRial']) &&
+        (item.productId === undefined || typeof item.productId === 'string'))) &&
+    collection(value.expenses, (e) =>
+      strings(e, ['id', 'title', 'category', 'dateISO', 'notes', 'createdAt']) && numbers(e, ['amountRial']));
+}
+
 export function parseBackupJson(raw: string): FaktoryarBackup {
   let parsed: unknown;
   try {
@@ -79,18 +121,6 @@ export function parseBackupJson(raw: string): FaktoryarBackup {
   } catch {
     throw new Error('INVALID_JSON');
   }
-  if (!parsed || typeof parsed !== 'object') {
-    throw new Error('INVALID_SCHEMA');
-  }
-  const obj = parsed as Partial<FaktoryarBackup>;
-  if (
-    obj.app !== 'faktoryar' ||
-    !Array.isArray(obj.products) ||
-    !Array.isArray(obj.customers) ||
-    !Array.isArray(obj.invoices) ||
-    !Array.isArray(obj.expenses)
-  ) {
-    throw new Error('INVALID_SCHEMA');
-  }
-  return obj as FaktoryarBackup;
+  if (!validBackup(parsed)) throw new Error('INVALID_SCHEMA');
+  return parsed;
 }

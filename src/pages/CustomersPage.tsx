@@ -1,3 +1,4 @@
+import { useDataProtection } from '../components/DataProtection';
 import { useMemo, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { calculateInvoiceTotals, validateCustomer } from '../lib/calculations';
@@ -7,6 +8,7 @@ import { useAppStore } from '../store/useAppStore';
 import type { Customer } from '../types';
 
 export function CustomersPage() {
+  const protect = useDataProtection();
   const { lang, currency, customers, invoices, addCustomer, updateCustomer, deleteCustomer } = useAppStore();
   const [search, setSearch] = useState('');
   const [showForm, setShowForm] = useState(false);
@@ -106,7 +108,7 @@ export function CustomersPage() {
                 <td>
                   <div style={{ display: 'flex', gap: 6 }}>
                     <button className="btn sm" onClick={() => openEdit(c)}><Pencil size={13} /></button>
-                    <button className="btn sm danger" onClick={() => deleteCustomer(c.id)}><Trash2 size={13} /></button>
+                    <button className="btn sm danger" aria-label={t(lang, 'delete')} onClick={() => protect('delete', () => deleteCustomer(c.id))}><Trash2 size={13} /></button>
                   </div>
                 </td>
               </tr>

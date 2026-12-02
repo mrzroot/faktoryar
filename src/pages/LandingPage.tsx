@@ -1,3 +1,4 @@
+import { useDataProtection } from '../components/DataProtection';
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Calculator, Database, Printer, ShieldCheck } from 'lucide-react';
 import { HeroLedger3D } from '../components/HeroLedger3D';
@@ -10,7 +11,8 @@ interface Props {
 }
 
 export function LandingPage({ onOpenApp }: Props) {
-  const { lang, currency, loadDemoData, products } = useAppStore();
+  const protect = useDataProtection();
+  const { lang, currency, loadDemoData, isDemoData } = useAppStore();
   const [qty, setQty] = useState(5);
   const [priceToman, setPriceToman] = useState(420000);
   const [discountToman, setDiscountToman] = useState(100000);
@@ -59,8 +61,11 @@ export function LandingPage({ onOpenApp }: Props) {
             <button
               className="btn gold"
               onClick={() => {
-                if (!products.length) loadDemoData();
-                onOpenApp('/app/invoices');
+                if (isDemoData) return onOpenApp('/app/invoices');
+                protect('demo', () => {
+                  loadDemoData();
+                  onOpenApp('/app/invoices');
+                });
               }}
             >
               {lang === 'fa' ? 'باز کردن با داده نمونه' : 'Try With Demo Data'}

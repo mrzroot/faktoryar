@@ -1,3 +1,4 @@
+import { useDataProtection } from '../components/DataProtection';
 import { BarChart3, FileText, LayoutDashboard, Package, Receipt, Settings, Users } from 'lucide-react';
 import { t } from '../lib/i18n';
 import { useAppStore } from '../store/useAppStore';
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function AppShell({ tab, onNavigate }: Props) {
+  const protect = useDataProtection();
   const { lang, isDemoData, clearAllData } = useAppStore();
 
   const items = [
@@ -49,7 +51,7 @@ export function AppShell({ tab, onNavigate }: Props) {
         {isDemoData && (
           <div className="demo-bar no-print">
             <span>{t(lang, 'demoBanner')}</span>
-            <button className="btn sm" onClick={clearAllData}>{t(lang, 'clearData')}</button>
+            <button className="btn sm" onClick={() => protect('clear', clearAllData)}>{t(lang, 'clearData')}</button>
           </div>
         )}
         {tab === 'dashboard' && <DashboardPage onNavigate={onNavigate} />}

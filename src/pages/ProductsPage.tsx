@@ -1,3 +1,4 @@
+import { useDataProtection } from '../components/DataProtection';
 import { useMemo, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { validateProduct } from '../lib/calculations';
@@ -7,6 +8,7 @@ import { useAppStore } from '../store/useAppStore';
 import type { Product } from '../types';
 
 export function ProductsPage() {
+  const protect = useDataProtection();
   const { lang, currency, products, addProduct, updateProduct, deleteProduct } = useAppStore();
   const [search, setSearch] = useState('');
   const [lowOnly, setLowOnly] = useState(false);
@@ -184,7 +186,7 @@ export function ProductsPage() {
                 <td>
                   <div style={{ display: 'flex', gap: 6 }}>
                     <button className="btn sm" aria-label={t(lang, 'edit')} onClick={() => openEdit(p)}><Pencil size={13} /></button>
-                    <button className="btn sm danger" aria-label={t(lang, 'delete')} onClick={() => deleteProduct(p.id)}><Trash2 size={13} /></button>
+                    <button className="btn sm danger" aria-label={t(lang, 'delete')} onClick={() => protect('delete', () => deleteProduct(p.id))}><Trash2 size={13} /></button>
                   </div>
                 </td>
               </tr>

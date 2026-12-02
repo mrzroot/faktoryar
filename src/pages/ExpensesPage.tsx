@@ -1,3 +1,4 @@
+import { useDataProtection } from '../components/DataProtection';
 import { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { validateExpense } from '../lib/calculations';
@@ -6,6 +7,7 @@ import { formatCurrency, formatJalaliDate, todayISO } from '../lib/jalali';
 import { useAppStore } from '../store/useAppStore';
 
 export function ExpensesPage() {
+  const protect = useDataProtection();
   const { lang, currency, expenses, addExpense, deleteExpense } = useAppStore();
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('عمومی');
@@ -58,7 +60,7 @@ export function ExpensesPage() {
                 <td>{e.category}</td>
                 <td>{formatJalaliDate(e.dateISO, lang)}</td>
                 <td>{formatCurrency(e.amountRial, currency, lang)}</td>
-                <td><button className="btn sm danger" onClick={() => deleteExpense(e.id)}><Trash2 size={13} /></button></td>
+                <td><button className="btn sm danger" aria-label={t(lang, 'delete')} onClick={() => protect('delete', () => deleteExpense(e.id))}><Trash2 size={13} /></button></td>
               </tr>
             ))}
           </tbody>

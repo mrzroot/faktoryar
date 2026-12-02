@@ -1,3 +1,4 @@
+import { useDataProtection } from '../components/DataProtection';
 import { AlertTriangle, ArrowUpRight, Database } from 'lucide-react';
 import { calculateInvoiceTotals, calculateProfitAndLoss, getLowStockProducts } from '../lib/calculations';
 import { t } from '../lib/i18n';
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function DashboardPage({ onNavigate }: Props) {
+  const protect = useDataProtection();
   const { lang, currency, products, invoices, expenses, loadDemoData } = useAppStore();
   const isEmpty = !products.length && !invoices.length && !expenses.length;
 
@@ -23,7 +25,7 @@ export function DashboardPage({ onNavigate }: Props) {
         <h2 style={{ margin: '0 0 8px' }}>{t(lang, 'emptyTitle')}</h2>
         <p style={{ color: 'var(--muted)', maxWidth: '48ch', margin: '0 auto 20px' }}>{t(lang, 'emptyDesc')}</p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <button className="btn gold" onClick={loadDemoData}>{t(lang, 'loadDemo')}</button>
+          <button className="btn gold" onClick={() => protect('demo', loadDemoData)}>{t(lang, 'loadDemo')}</button>
           <button className="btn primary" onClick={() => onNavigate('products')}>{t(lang, 'addProduct')}</button>
         </div>
       </div>

@@ -73,6 +73,11 @@ const DEFAULT_SHOP: ShopProfile = {
   economicCode: '',
 };
 
+export function hasBusinessData(state: PersistedPayload): boolean {
+  return [state.products, state.customers, state.invoices, state.expenses].some((rows) => rows.length > 0) ||
+    (Object.keys(DEFAULT_SHOP) as (keyof ShopProfile)[]).some((key) => state.shopProfile[key] !== DEFAULT_SHOP[key]);
+}
+
 function makeId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 }

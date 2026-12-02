@@ -1,3 +1,4 @@
+import { DataProtection } from './components/DataProtection';
 import { useEffect, useState } from 'react';
 import { t } from './lib/i18n';
 import { AppShell } from './pages/AppShell';
@@ -53,7 +54,7 @@ export function App() {
   }
 
   return (
-    <>
+    <DataProtection>
       <header className="fy-header no-print">
         <div className="fy-header-in">
           <a href="#/" className="fy-brand" onClick={(e) => { e.preventDefault(); goHash('/'); }}>
@@ -92,6 +93,6 @@ export function App() {
       ) : (
         <AppShell tab={route.tab} onNavigate={(tab) => goHash(`/app/${tab}`)} />
       )}
-    </>
+    </DataProtection>
   );
 }
