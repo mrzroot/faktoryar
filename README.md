@@ -1,9 +1,17 @@
+<p align="center"><img src=".github/assets/banner.svg" alt="FaktorYar — Offline-first Persian business, inventory, and Jalali invoice ledger" width="100%"></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/github/license/mrzroot/faktoryar?style=flat-square"></a>
+  <img alt="TypeScript &amp; React 18" src="https://img.shields.io/badge/TypeScript-React%2018-c27803?style=flat-square">
+  <img alt="Storage IndexedDB" src="https://img.shields.io/badge/storage-IndexedDB%20offline-157f4b?style=flat-square">
+  <a href="https://github.com/mrzroot/faktoryar/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/mrzroot/faktoryar?style=flat-square"></a>
+</p>
+
+<p align="center"><a href="https://mrzroot.github.io/faktoryar/?lang=en">Website &amp; App</a> · <a href="https://mrzroot.github.io/faktoryar/?lang=fa">نسخه فارسی سایت</a> · <a href="README.fa.md">مستندات فارسی</a> · <a href="LICENSE">License</a></p>
+
 # FaktorYar (فاکتوریار)
 
-[Launch the business ledger](https://mrzroot.github.io/faktoryar/?lang=en)
-
-**A Persian-first, offline-first business, inventory, invoicing, and P&L management application.**  
-[نسخه فارسی README.fa.md](./README.fa.md)
+**A Persian-first, offline-first business, inventory, invoicing, and P&L management application.** All records persist locally inside your browser (`IndexedDB`) with Jalali calendar support, Rial/Toman exact arithmetic, printable invoices, and validated JSON backups.
 
 ## Features
 - **Bilingual Native Persian (RTL) & English (LTR)** with Vazirmatn typography and Jalali (Shamsi) calendar dates.
@@ -12,7 +20,7 @@
 - **Quotations & Printable Formal Invoices** (`window.print()` with clean print stylesheet & business profile header).
 - **Customer & Expense Tracking** plus **Monthly P&L Reports** and UTF-8 CSV export.
 - **Offline-First Storage** in browser `IndexedDB` with validated JSON Backup & Restore.
-- **Interactive Invoice Desk** with editable presets, a live receipt and the real invoice math engine.
+- **Interactive Invoice Desk** with editable presets, live receipt animation, and the real invoice math engine.
 
 ## Tech Stack
 - React 18 + TypeScript + Vite

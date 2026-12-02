@@ -1,9 +1,17 @@
+<p align="center"><img src=".github/assets/banner.svg" alt="فاکتوریار — دفتر آفلاین کسب‌وکار، انبارداری و صدور فاکتور شمسی" width="100%"></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="مجوز MIT" src="https://img.shields.io/github/license/mrzroot/faktoryar?style=flat-square"></a>
+  <img alt="TypeScript و React 18" src="https://img.shields.io/badge/TypeScript-React%2018-c27803?style=flat-square">
+  <img alt="ذخیره‌سازی آفلاین IndexedDB" src="https://img.shields.io/badge/storage-IndexedDB%20offline-157f4b?style=flat-square">
+  <a href="https://github.com/mrzroot/faktoryar/commits"><img alt="آخرین کمیت" src="https://img.shields.io/github/last-commit/mrzroot/faktoryar?style=flat-square"></a>
+</p>
+
+<p align="center"><a href="https://mrzroot.github.io/faktoryar/?lang=fa">سایت و برنامه</a> · <a href="README.md">English README</a> · <a href="LICENSE">مجوز MIT</a></p>
+
 # فاکتوریار (`FaktorYar`)
 
-[دفتر کسب‌وکار را باز کنید](https://mrzroot.github.io/faktoryar/?lang=fa)
-
-**مجموعه کامل و آفلاین مدیریت کسب‌وکار، انبار، مشتری، صدور فاکتور چاپی و سود و زیان — مخصوص بازار ایران.**  
-[English README](./README.md)
+**مجموعه کامل و آفلاین مدیریت کسب‌وکار، انبار، مشتری، صدور فاکتور چاپی و سود و زیان — مخصوص بازار ایران.** تمام داده‌ها فقط در مرورگر شما (`IndexedDB`) نگهداری می‌شوند.
 
 ## امکانات کلیدی
 - **میز فاکتور تعاملی** با نمونه‌های فروشگاهی، استودیویی و کارگاهی و محاسبه‌گر واقعی فاکتور.

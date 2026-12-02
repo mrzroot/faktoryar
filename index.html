@@ -17,8 +17,13 @@
       (function () {
         try {
           var root = document.documentElement;
-          var theme = localStorage.getItem('mrz-theme');
-          if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+          var saved = localStorage.getItem('mrz-theme');
+          var mode = saved === 'light' || saved === 'dark' ? saved : 'system';
+          var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+          var resolved = mode === 'system' ? (mq && mq.matches ? 'dark' : 'light') : mode;
+          root.dataset.theme = resolved;
+          root.dataset.themeMode = mode;
+          root.style.colorScheme = resolved;
           var requested = new URLSearchParams(location.search).get('lang');
           var lang = requested === 'fa' || requested === 'en' ? requested : localStorage.getItem('mrz-lang');
           if (lang !== 'fa' && lang !== 'en') lang = navigator.language.toLowerCase().startsWith('fa') ? 'fa' : 'en';
@@ -27,6 +32,15 @@
         } catch {}
       }());
     </script>
+    <style>
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("./fonts/Vazirmatn-Variable.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

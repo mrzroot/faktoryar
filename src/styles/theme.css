@@ -1,11 +1,5 @@
 /* Vazirmatn by Saber Rastikerdar, SIL Open Font License 1.1 (public/fonts/OFL-Vazirmatn.txt). */
-@font-face {
-  font-family: "Vazirmatn";
-  src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
+/* Note: Vazirmatn @font-face is declared in index.html using relative ./fonts/Vazirmatn-Variable.woff2 */
 
 :root {
   --bg: #f9f6f0;
@@ -117,6 +111,95 @@ button, input, select, textarea {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+/* Gold-standard circular theme toggle + auto badge (matches hamyad / dokhaneh) */
+[data-theme-toggle] {
+  position: relative;
+}
+html[data-theme-mode="system"] [data-theme-toggle]::after {
+  content: "A";
+  position: absolute;
+  inset-inline-end: -3px;
+  bottom: -3px;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 2px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  font: 700 8px/13px system-ui, sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  background: #14181f;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+html[data-theme="dark"][data-theme-mode="system"] [data-theme-toggle]::after {
+  background: #f3f4f6;
+  color: #14181f;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.mrz-tt {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: var(--ink);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.mrz-tt:hover {
+  transform: rotate(-12deg);
+  border-color: var(--gold);
+}
+.mrz-tt:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.mrz-tt svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+html[data-theme="dark"] .mrz-tt .i-moon,
+html:not([data-theme="dark"]) .mrz-tt .i-sun {
+  display: none;
+}
+.mrz-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mrz-lang-pill span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  transition: background-color 0.15s, color 0.15s;
+}
+.mrz-lang-pill span.on {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+.fy-gh {
+  border-radius: 999px;
+  padding-inline: 12px;
+}
+canvas {
+  direction: ltr;
 }
 
 .btn {
