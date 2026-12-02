@@ -43,7 +43,7 @@ export function ReportsPage() {
           <h3 style={{ marginTop: 0 }}>{lang === 'fa' ? 'خلاصه سود و زیان' : 'Profit & Loss Summary'}</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 14.5 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{t(lang, 'revenue')}</span><strong style={{ color: 'var(--emerald)' }}>{formatCurrency(pnl.totalRevenueRial, currency, lang)}</strong></div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{t(lang, 'unpaid')}</span><strong style={{ color: 'var(--gold)' }}>{formatCurrency(pnl.unpaidReceivablesRial, currency, lang)}</strong></div>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{t(lang, 'unpaid')}</span><strong style={{ color: 'var(--gold-text)' }}>{formatCurrency(pnl.unpaidReceivablesRial, currency, lang)}</strong></div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{t(lang, 'expenses')}</span><strong style={{ color: 'var(--terra)' }}>{formatCurrency(pnl.totalExpensesRial, currency, lang)}</strong></div>
             <hr style={{ width: '100%', border: 0, borderTop: '1px solid var(--line)' }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 17 }}><span>{t(lang, 'netProfit')}</span><strong>{formatCurrency(pnl.netProfitRial, currency, lang)}</strong></div>

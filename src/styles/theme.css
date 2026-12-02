@@ -15,6 +15,7 @@
   --ink: #172030;
   --muted: #5e6673;
   --gold: #c27803;
+  --gold-text: #8f5100;
   --terra: #b84a27;
   --primary-ink: #fff;
   --gold-ink: #140d05;
@@ -33,6 +34,7 @@
     --ink: #eef2f8;
     --muted: #98a4b8;
     --gold: #eab308;
+    --gold-text: #eab308;
     --terra: #f97316;
     --primary-ink: #140d05;
     --emerald: #34d399;
@@ -48,6 +50,7 @@
   --ink: #eef2f8;
   --muted: #98a4b8;
   --gold: #eab308;
+  --gold-text: #eab308;
   --terra: #f97316;
   --primary-ink: #140d05;
   --emerald: #34d399;
@@ -306,7 +309,7 @@ tr:last-child td {
 
 .nav-item.active {
   background: color-mix(in srgb, var(--terra) 12%, var(--panel));
-  color: var(--terra);
+  color: var(--ink);
   border-color: color-mix(in srgb, var(--terra) 35%, transparent);
 }
 

@@ -30,12 +30,12 @@ export function ExpensesPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <form className="card" onSubmit={handleAdd} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <strong>{t(lang, 'addExpense')}</strong>
-        {error && <div className="error-box">{error}</div>}
+        {error && <div role="alert" className="error-box">{error}</div>}
         <div className="grid-4">
-          <div className="field"><label>{lang === 'fa' ? 'شرح هزینه *' : 'Title *'}</label><input className="input" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
-          <div className="field"><label>{lang === 'fa' ? 'دسته‌بندی' : 'Category'}</label><input className="input" value={category} onChange={(e) => setCategory(e.target.value)} /></div>
-          <div className="field"><label>{lang === 'fa' ? `مبلغ (${t(lang, currency)}) *` : `Amount (${t(lang, currency)}) *`}</label><input className="input" type="number" min={1} value={amountDisplay} onChange={(e) => setAmountDisplay(e.target.value)} /></div>
-          <div className="field"><label>{lang === 'fa' ? 'تاریخ' : 'Date'}</label><input className="input" type="date" value={dateISO} onChange={(e) => setDateISO(e.target.value)} /></div>
+          <div className="field"><label htmlFor="expense-title">{lang === 'fa' ? 'شرح هزینه *' : 'Title *'}</label><input id="expense-title" className="input" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
+          <div className="field"><label htmlFor="expense-category">{lang === 'fa' ? 'دسته‌بندی' : 'Category'}</label><input id="expense-category" className="input" value={category} onChange={(e) => setCategory(e.target.value)} /></div>
+          <div className="field"><label htmlFor="expense-amount">{lang === 'fa' ? `مبلغ (${t(lang, currency)}) *` : `Amount (${t(lang, currency)}) *`}</label><input id="expense-amount" className="input" type="number" min={1} value={amountDisplay} onChange={(e) => setAmountDisplay(e.target.value)} /></div>
+          <div className="field"><label htmlFor="expense-date">{lang === 'fa' ? 'تاریخ' : 'Date'}</label><input id="expense-date" className="input" type="date" value={dateISO} onChange={(e) => setDateISO(e.target.value)} /></div>
         </div>
         <div><button type="submit" className="btn primary"><Plus size={15} /> {t(lang, 'addExpense')}</button></div>
       </form>
